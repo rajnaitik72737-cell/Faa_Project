@@ -1,0 +1,254 @@
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(135deg, #1e3c72, #2a5298);
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Main Container */
+.container {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(15px);
+  padding: 40px;
+  border-radius: 20px;
+  width: 380px;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+/* Heading */
+h1 {
+  margin-bottom: 10px;
+  font-size: 24px;
+  color: #fff;
+}
+
+/* Input */
+input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+}
+
+/* Button */
+button {
+  margin-top: 15px;
+  padding: 12px;
+  width: 100%;
+  background: linear-gradient(to right, #ff9900, #ff6600);
+  border: none;
+  color: white;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 153, 0, 0.4);
+}
+
+.leaflet-routing-container {
+  display: none !important;
+}
+/* Result Area */
+.result {
+  margin-top: 25px;
+  text-align: left;
+  color: white;
+}
+
+/* Shipment Card */
+.shipment-card {
+  background: rgba(255, 255, 255, 0.12);
+  padding: 15px;
+  border-radius: 12px;
+  margin-top: 15px;
+  animation: slideUp 0.6s ease-in-out;
+}
+
+/* Progress Bar */
+.progress-bar {
+  margin-top: 10px;
+  background: rgba(255, 255, 255, 0.2);
+  height: 8px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#progress {
+  height: 8px;
+  width: 0%;
+  background: linear-gradient(to right, #ff9900, #ffd000);
+  transition: width 1s ease-in-out;
+}
+
+/* Timeline */
+.timeline {
+  margin-top: 20px;
+  border-left: 3px solid #ff9900;
+  padding-left: 15px;
+}
+
+.timeline-item {
+  margin-bottom: 15px;
+  position: relative;
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -10px;
+  top: 5px;
+  width: 12px;
+  height: 12px;
+  background: #ff9900;
+  border-radius: 50%;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.loader {
+  margin-top: 20px;
+  border: 4px solid rgba(255,255,255,0.2);
+  border-top: 4px solid #ff9900;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite, glow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 5px #ff9900; }
+  to { box-shadow: 0 0 20px #ff9900; }
+}
+
+.shipment-card {
+  animation: fadeSlideIn 0.8s ease forwards;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.timeline-item {
+  opacity: 0;
+  transform: translateX(-20px);
+  animation: fadeInTimeline 0.6s ease forwards;
+}
+
+@keyframes fadeInTimeline {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.status-text {
+  transition: color 0.6s ease, transform 0.4s ease;
+  font-weight: bold;
+}
+
+/* Pulse effect */
+.status-animate {
+  animation: pulseStatus 0.6s ease;
+}
+
+@keyframes pulseStatus {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.truck-wrapper {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  transform-origin: center;
+  transition: transform 0.15s linear;
+}
+
+/* 3D Shadow */
+.truck-svg {
+  filter: drop-shadow(0px 6px 6px rgba(0,0,0,0.35));
+}
+
+/* Blinking Indicator */
+.indicator {
+  animation: blink 0.8s infinite alternate;
+}
+
+@keyframes blink {
+  from { opacity: 1; }
+  to { opacity: 0.2; }
+}
+
+/* Direction Arrow */
+.heading-arrow {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform: translateX(-50%);
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-bottom: 14px solid #ef4444;
+}
+
+/* Pulsing Delivery Glow */
+.delivery-glow {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(59,130,246,0.25);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  70% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}

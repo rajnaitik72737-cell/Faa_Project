@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Track Shipment</title>
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- AOS Animation CSS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <!-- Leaflet CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  />
+
+  <!-- Leaflet Routing Machine CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css"
+  />
+</head>
+
+<body>
+
+  <div class="container" data-aos="fade-up">
+    <h1>📦 Track Your Shipment</h1>
+
+    <input
+      type="text"
+      id="trackingId"
+      placeholder="Enter Shipment ID (e.g. SHIP001)"
+    />
+
+    <button onclick="trackShipment()">Track</button>
+
+    <div id="result" class="result"></div>
+  </div>
+
+  <!-- AOS JS -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init();
+  </script>
+
+  <!-- ✅ LOAD SCRIPTS IN CORRECT ORDER -->
+
+  <!-- 1️⃣ Leaflet JS (FIRST) -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- 2️⃣ Routing Machine JS (AFTER LEAFLET) -->
+  <script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.js"></script>
+  <script src="https://unpkg.com/leaflet-rotatedmarker/leaflet.rotatedMarker.js"></script>
+
+  <!-- 3️⃣ Socket.io -->
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+
+  <!-- 4️⃣ Your track.js (LAST ALWAYS) -->
+  <script src="js/track.js"></script>
+
+</body>
+</html>
